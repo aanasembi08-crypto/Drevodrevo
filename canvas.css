@@ -1,0 +1,240 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #101010;
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+.toolbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 65px;
+    background: #171717;
+    border-bottom: 1px solid #292929;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 22px;
+    z-index: 10;
+}
+
+.toolbar h2 {
+    font-size: 17px;
+    font-weight: 500;
+}
+
+.back {
+    color: #aaa;
+    text-decoration: none;
+}
+
+button {
+    background: #eeeeee;
+    color: #111;
+    border: none;
+    border-radius: 7px;
+    padding: 11px 16px;
+    cursor: pointer;
+}
+
+#canvas {
+    position: absolute;
+    top: 65px;
+    left: 0;
+    width: 100%;
+    height: calc(100vh - 65px);
+    overflow: hidden;
+    background-color: #101010;
+    background-image: radial-gradient(#303030 1px, transparent 1px);
+    background-size: 25px 25px;
+}
+
+.welcome {
+    position: absolute;
+    top: 45%;
+    width: 100%;
+    text-align: center;
+    color: #777;
+    pointer-events: none;
+}
+
+.welcome h1 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #000b;
+    z-index: 20;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+.modal-content {
+    position: relative;
+    background: #1b1b1b;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 25px;
+    width: 100%;
+    max-width: 400px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-content h2 {
+    margin-bottom: 25px;
+    font-size: 21px;
+}
+
+.close {
+    position: absolute;
+    right: 15px;
+    top: 12px;
+    background: transparent;
+    color: white;
+    font-size: 25px;
+    padding: 3px 9px;
+}
+
+.modal-content label {
+    display: block;
+    margin: 15px 0 8px;
+    color: #aaa;
+    font-size: 13px;
+}
+
+.modal-content input,
+.modal-content textarea {
+    width: 100%;
+    padding: 12px;
+    background: #111;
+    border: 1px solid #383838;
+    border-radius: 7px;
+    color: white;
+}
+
+.modal-content textarea {
+    resize: vertical;
+    min-height: 85px;
+}
+
+#preview {
+    display: none;
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 9px;
+    margin-top: 12px;
+}
+
+.save {
+    width: 100%;
+    margin-top: 22px;
+}
+
+.character {
+    position: absolute;
+    width: 115px;
+    text-align: center;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+}
+
+.character img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid #444;
+    pointer-events: none;
+}
+
+.character h3 {
+    font-size: 14px;
+    font-weight: 500;
+    margin-top: 8px;
+    overflow-wrap: anywhere;
+}
+
+.character p {
+    font-size: 11px;
+    color: #888;
+    margin-top: 5px;
+    overflow-wrap: anywhere;
+}
+
+.character:active {
+    cursor: grabbing;
+}
+
+@media (max-width: 500px) {
+    .toolbar {
+        padding: 0 12px;
+    }
+
+    .toolbar h2 {
+        font-size: 14px;
+    }
+}
+#connections {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 1;
+    z-index: 2;
+}
+
+.character {
+    z-index: 2;
+    position: absolute;
+}
+.character-menu {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    background: #252535;
+    border: 1px solid #44445a;
+    border-radius: 10px;
+    padding: 6px;
+    min-width: 160px;
+    box-shadow: 0 8px 25px #0008;
+}
+
+.character-menu button {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background: transparent;
+    color: white;
+    text-align: left;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+.character-menu button:hover {
+    background: #3b3b55;
+}
+
+#deleteCharacter {
+    color: #ff7777;
+}

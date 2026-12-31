@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Character World</title>
+    <link rel="stylesheet" href="canvas.css">
+</head>
+<body>
+
+    <header class="toolbar">
+
+        <a href="index.html" class="back">← Назад</a>
+
+        <h2>Моя карта</h2>
+
+        <div class="toolbar-buttons">
+
+            <button id="connectCharacters">
+                Связать
+            </button>
+            
+            <button id="scissorsButton">
+    ✂ Ножницы
+</button>
+
+            <button id="addCharacter">
+                + Персонаж
+            </button>
+        </div>
+
+    </header>
+
+    <main id="canvas">
+        <svg id="connections"></svg>
+
+        <div class="welcome" id="welcome">
+            <h1>Твоё пространство</h1>
+            <p>Добавляй персонажей и создавай связи между ними.</p>
+        </div>
+
+    </main>
+
+    <div class="modal" id="characterModal">
+
+        <div class="modal-content">
+
+            <button class="close" id="closeModal">×</button>
+
+            <h2>Новый персонаж</h2>
+
+            <label for="photo">Фотография</label>
+            <input type="file" id="photo" accept="image/*">
+
+            <img id="preview" alt="Предпросмотр фотографии">
+
+            <label for="characterName">Имя персонажа</label>
+            <input
+                type="text"
+                id="characterName"
+                placeholder="Введите имя"
+            >
+
+            <label for="characterDescription">Описание</label>
+            <textarea
+                id="characterDescription"
+                placeholder="Расскажите о персонаже..."
+            ></textarea>
+            <label>Взаимоотношения</label>
+
+<div id="characterRelationships">
+    Пока нет взаимоотношений
+</div>
+
+            <button id="saveCharacter" class="save">
+                Добавить персонажа
+            </button>
+
+        </div>
+
+    </div>
+    <div id="characterMenu" class="character-menu">
+    <button id="editCharacter">Редактировать</button>
+    <button id="deleteCharacter">Удалить</button>
+</div>
+
+    <script src="canvas.js"></script>
+
+</body>
+</html>
